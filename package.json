@@ -1,0 +1,62 @@
+{
+	"name": "n8n-nodes-openlux",
+	"version": "0.1.0",
+	"description": "n8n community nodes for OpenLux: chat with hundreds of AI models and use them as the chat model of the AI Agent",
+	"license": "MIT",
+	"homepage": "https://github.com/openlux-dev/n8n-nodes-openlux#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"openlux",
+		"llm",
+		"ai",
+		"chat"
+	],
+	"author": {
+		"name": "OpenLux",
+		"email": "372212766+openlux-dev@users.noreply.github.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/openlux-dev/n8n-nodes-openlux.git"
+	},
+	"bugs": {
+		"url": "https://github.com/openlux-dev/n8n-nodes-openlux/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"aiNodeSdkVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/OpenLuxApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/OpenLux/OpenLux.node.js",
+			"dist/nodes/LmChatOpenLux/LmChatOpenLux.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.7.4",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*",
+		"@n8n/ai-node-sdk": "*"
+	}
+}

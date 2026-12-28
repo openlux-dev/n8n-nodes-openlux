@@ -1,0 +1,81 @@
+{
+	"name": "OpenLux: chat completion and AI Agent",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "4c3b1e8a-1f0a-4a63-9d3e-6a1f5d2b7c01",
+			"name": "When clicking 'Execute workflow'",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "chat",
+				"operation": "complete",
+				"model": "gpt-4.1-mini",
+				"messages": {
+					"values": [
+						{ "role": "system", "content": "You are a helpful assistant. Answer in one sentence." },
+						{ "role": "user", "content": "What is n8n?" }
+					]
+				},
+				"simplify": true,
+				"options": { "maxTokens": 200 }
+			},
+			"id": "4c3b1e8a-1f0a-4a63-9d3e-6a1f5d2b7c02",
+			"name": "OpenLux",
+			"type": "n8n-nodes-openlux.openLux",
+			"typeVersion": 1,
+			"position": [260, -120]
+		},
+		{
+			"parameters": {
+				"promptType": "define",
+				"text": "Use the calculator to work out 1234 * 5678 and reply with the result.",
+				"options": {}
+			},
+			"id": "4c3b1e8a-1f0a-4a63-9d3e-6a1f5d2b7c03",
+			"name": "AI Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [260, 120]
+		},
+		{
+			"parameters": {
+				"model": "gpt-4.1-mini",
+				"options": {}
+			},
+			"id": "4c3b1e8a-1f0a-4a63-9d3e-6a1f5d2b7c04",
+			"name": "OpenLux Chat Model",
+			"type": "n8n-nodes-openlux.lmChatOpenLux",
+			"typeVersion": 1,
+			"position": [200, 340]
+		},
+		{
+			"parameters": {},
+			"id": "4c3b1e8a-1f0a-4a63-9d3e-6a1f5d2b7c05",
+			"name": "Calculator",
+			"type": "@n8n/n8n-nodes-langchain.toolCalculator",
+			"typeVersion": 1,
+			"position": [400, 340]
+		}
+	],
+	"connections": {
+		"When clicking 'Execute workflow'": {
+			"main": [
+				[
+					{ "node": "OpenLux", "type": "main", "index": 0 },
+					{ "node": "AI Agent", "type": "main", "index": 0 }
+				]
+			]
+		},
+		"OpenLux Chat Model": {
+			"ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
+		},
+		"Calculator": {
+			"ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+		}
+	},
+	"settings": { "executionOrder": "v1" }
+}
