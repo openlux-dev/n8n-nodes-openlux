@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Published from GitHub Actions with an npm provenance statement. No code changes.
+
 ## 0.1.0
 
 - OpenLux node: **Chat > Message a Model** (chat completions) and **Model > Get Many** (list models).

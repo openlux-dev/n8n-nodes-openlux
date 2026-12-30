@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-openlux",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community nodes for OpenLux: chat with hundreds of AI models and use them as the chat model of the AI Agent",
 	"license": "MIT",
 	"homepage": "https://github.com/openlux-dev/n8n-nodes-openlux#readme",
